@@ -21,10 +21,12 @@ class Main {
           try{
             System.out.println("Podaj imie studenta");
             String name = scanner.nextLine();
+            System.out.println("Podaj nazwisko studenta");
+            String surname = scanner.nextLine();
             System.out.println("Podaj wiek studenta");
             int age = scanner.nextInt();
             scanner.nextLine();
-            s.addStudent(new Student(name, age));
+            s.addStudent(new Student(name, surname, age));
             
           }
           catch(IOException e){
