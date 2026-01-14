@@ -30,7 +30,40 @@ public class Service {
     return ret;
   }
 
-  public Student findStudentByName(String name) {
+  public Student findStudentByName(String name) throws IOException{
+    Collection<Student> students = getStudents();
+    for(Student current : students){
+      if(current.GetName().equals(name)){
+        return current;
+      }
+    }
     return null;
   }
+  public void deleteStudent(String name, String surname) throws IOException{
+    Collection<Student> students = getStudents();
+    FileWriter f = new FileWriter("db.txt");
+    BufferedWriter b = new BufferedWriter(f);
+    for(Student current : students){
+      if(!current.GetName().equals(name) || !current.GetSurname().equals(surname)){
+        b.append(current.ToString());
+        b.newLine();
+      }
+    }
+    b.close();
+  }
+  public void updateStudent(String name, String surname, int age) throws IOException{
+    Collection<Student> students = getStudents();
+    FileWriter f = new FileWriter("db.txt");
+    BufferedWriter b = new BufferedWriter(f);
+    for(Student current : students){
+      if(current.GetName().equals(name) && current.GetSurname().equals(surname)){
+        current.SetAge(age);
+      }
+      b.append(current.ToString());
+      b.newLine();
+    }
+    b.close();
+  }
+
 }
+  

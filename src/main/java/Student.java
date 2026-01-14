@@ -28,4 +28,7 @@ public class Student {
       return new Student("Parse Error", "Parse Error", -1, "Parse Error");
     return new Student(data[0], data[1], Integer.parseInt(data[2]), data[3]);
   }
+  public void SetAge(int age){
+    Age = age;
+  }
 }

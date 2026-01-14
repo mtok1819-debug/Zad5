@@ -11,7 +11,8 @@ import java.io.IOException;
 
 class Main {
   public static void main(String[] args) {
-  System.out.println("Wybierz opcje: 1. Dodaj studenta, 2.Wypisz studentów, 0. Wyjscie");
+    while(true){
+  System.out.println("Wybierz opcje: 1. Dodaj studenta, 2.Wypisz studentów, 3.Usuń studenta, 4.Zmień wiek studenta, 0. Wyjscie");
      Scanner scanner = new Scanner(System.in);
     Service s = new Service();
     int option = scanner.nextInt();
@@ -26,7 +27,9 @@ class Main {
             System.out.println("Podaj wiek studenta");
             int age = scanner.nextInt();
             scanner.nextLine();
-            s.addStudent(new Student(name, surname, age));
+            System.out.println("Podaj date urodzenia studenta");
+            String dataurodzenia = scanner.nextLine();
+            s.addStudent(new Student(name, surname, age, dataurodzenia));
             
           }
           catch(IOException e){
@@ -43,10 +46,44 @@ class Main {
               System.out.println("Wystapil blad");
             }
             break;
+          case 3:
+            try{
+              System. out.println("Podaj imie studenta do usuniecia");
+              String name = scanner.nextLine();
+              System. out.println("Podaj nazwisko studenta do usuniecia");
+              String surname = scanner.nextLine();
+              s.deleteStudent(name, surname);
+              System.out.println("Student zostal usuniety");
+            }
+            catch(IOException e){
+              System.out.println("Wystapil blad");
+            }
+            break;
+          case 4:
+            try{
+              System. out.println("Podaj imie studenta do wyszukania");
+              String name = scanner.nextLine();
+              System. out.println("Podaj nazwisko studenta do wyszukania");
+              String surname = scanner.nextLine();
+              System. out.println("Podaj nowy wiek studenta");
+              int age = scanner.nextInt();
+              scanner.nextLine();
+              s.updateStudent(name, surname, age);
+              System.out.println("Student zostal zaktualizowany");
+              
+            }
+            catch(IOException e){
+              System.out.println("Wystapil blad");
+            }
+            break;
+          
+
+        
             
           case 0:
             System.out.println("Wyjscie");
             break;
+    }
     }
     }
 }
